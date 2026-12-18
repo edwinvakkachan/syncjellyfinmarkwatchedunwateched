@@ -36,7 +36,18 @@ const MANUAL_RESET_IDS = JELLYFIN_RESET_IDS
 // ============================================================
 
 function log(message, level = "INFO") {
-    console.log(`${new Date().toISOString()} [${level}] ${message}`);
+    const timestamp = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    }).format(new Date());
+
+    console.log(`${timestamp} IST [${level}] ${message}`);
 }
 
 function sleep(ms) {
@@ -71,7 +82,7 @@ const jellyfinApi = axios.create({
     baseURL: JELLYFIN_URL ? JELLYFIN_URL.replace(/\/+$/, "") : undefined,
     timeout: 30000,
     headers: {
-        "X-Emby-Token": JELLYFIN_API_KEY || "",
+        Authorization: `MediaBrowser Token="${JELLYFIN_API_KEY || ""}"`,
         Accept: "application/json"
     }
 });
