@@ -55,12 +55,17 @@ function sleep(ms) {
 }
 
 function getErrorMessage(error) {
-    return (
+    const message = (
         error.response?.data?.Message ||
         error.response?.data?.message ||
         error.response?.data?.Error ||
         error.message
     );
+
+    // Error responses can include request details; never let the API key reach logs.
+    return JELLYFIN_API_KEY
+        ? String(message).split(JELLYFIN_API_KEY).join("[REDACTED]")
+        : String(message);
 }
 
 // Jellyfin file paths can use Windows or POSIX separators.
